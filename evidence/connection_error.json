@@ -1,0 +1,14 @@
+{
+  "pilot": "MunaGroup_Fahid",
+  "stage": "MCP connection / initialization / discovery",
+  "errors": [
+    {
+      "type": "TimeoutError",
+      "message": "Connection/request timed out"
+    },
+    {
+      "type": "CancelledError",
+      "message": "SDK request failed; see the exception type"
+    }
+  ]
+}

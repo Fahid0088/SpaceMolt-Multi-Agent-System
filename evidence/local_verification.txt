@@ -1,0 +1,92 @@
+LOCAL VERIFICATION ONLY — synthetic game fixtures; no authenticated gameplay evidence.
+UTC: 2026-11-19T17:18:24.812145+00:00
+Python: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+
+COMMAND: python -m pip check
+No broken requirements found.
+
+EXIT CODE: 0
+
+COMMAND: python -B -m scripts.verify_local
+[PASS] Parsed 33 Python source files
+[PASS] Persistent LLM budget accounting
+[EVENT] 2026-11-19T17:18:25.427889+00:00 system local.test task=None
+[PASS] Credential redaction
+[PASS] Platform score bands and safety gates
+LOCAL SELF-TEST PASS
+[PASS] Instructor-tested MCP/A2A API corrections present
+
+EXIT CODE: 0
+
+COMMAND: python -B -m unittest discover -s tests -v
+test_two_services_handoff_and_duplicate_after_process_restart (test_a2a_processes.A2AProcessTests.test_two_services_handoff_and_duplicate_after_process_restart) ... ok
+test_duplicate_sale_after_restart_executes_once (test_enterprise.EngineTests.test_duplicate_sale_after_restart_executes_once) ... ok
+test_explicit_game_rejection_releases_pilot (test_enterprise.EngineTests.test_explicit_game_rejection_releases_pilot) ... ok
+test_failed_followup_does_not_lose_confirmed_receipt (test_enterprise.EngineTests.test_failed_followup_does_not_lose_confirmed_receipt) ... ok
+test_stale_assessment_is_rejected_without_mutation (test_enterprise.EngineTests.test_stale_assessment_is_rejected_without_mutation) ... ok
+test_timeout_keeps_pilot_locked (test_enterprise.EngineTests.test_timeout_keeps_pilot_locked) ... ok
+test_expired_session_reauthenticates_read_query_once (test_enterprise.GatewayTests.test_expired_session_reauthenticates_read_query_once) ... ok
+test_missing_worker_preserves_pending_payload (test_enterprise.GatewayTests.test_missing_worker_preserves_pending_payload) ... Executing <Task finished name='Task-44' coro=<GatewayTests.test_missing_worker_preserves_pending_payload() done, defined at D:\Documents\Semester7\Agentic\Assignments\Assignment_3\SpaceMolt_MAS_Starter\tests\test_enterprise.py:175> result=None created at C:\Users\Muhammad Fahid Imran\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.265 seconds
+ok
+test_mutation_timeout_is_never_retried (test_enterprise.GatewayTests.test_mutation_timeout_is_never_retried) ... ok
+test_atomic_token_reservation_and_rolling_minute (test_enterprise.LimitTests.test_atomic_token_reservation_and_rolling_minute) ... ok
+test_concurrent_reservations_share_one_rate_limit (test_enterprise.LimitTests.test_concurrent_reservations_share_one_rate_limit) ... ok
+test_request_and_runtime_caps_include_open_sessions (test_enterprise.LimitTests.test_request_and_runtime_caps_include_open_sessions) ... ok
+test_request_cap_survives_restart (test_enterprise.LimitTests.test_request_cap_survives_restart) ... ok
+test_completed_duplicate_is_bound_to_exact_payload (test_enterprise.MemoryTests.test_completed_duplicate_is_bound_to_exact_payload) ... ok
+test_crash_blocks_same_pilot_until_audited_reconciliation (test_enterprise.MemoryTests.test_crash_blocks_same_pilot_until_audited_reconciliation) ... ok
+test_outbox_survives_restart (test_enterprise.MemoryTests.test_outbox_survives_restart) ... ok
+test_bad_model_choice_still_records_real_usage (test_enterprise.PlannerTests.test_bad_model_choice_still_records_real_usage) ... ok
+test_large_status_cannot_hide_market_from_planner (test_enterprise.PlannerTests.test_large_status_cannot_hide_market_from_planner) ... ok
+test_provider_timeout_retains_budget_reservation (test_enterprise.PlannerTests.test_provider_timeout_retains_budget_reservation) ... ok
+test_arguments_cannot_override_auth_action_or_unknown_fields (test_enterprise.SafetyTests.test_arguments_cannot_override_auth_action_or_unknown_fields) ... ok
+test_official_player_location_and_docking_fields (test_enterprise.SafetyTests.test_official_player_location_and_docking_fields) ... ok
+test_resource_agent_leaves_depleted_deposit_and_trader_reserves_missions (test_enterprise.SafetyTests.test_resource_agent_leaves_depleted_deposit_and_trader_reserves_missions) ... ok
+test_sale_hull_cargo_and_travel_checks (test_enterprise.SafetyTests.test_sale_hull_cargo_and_travel_checks) ... ok
+test_secret_redaction_handles_nested_and_embedded_values (test_enterprise.SafetyTests.test_secret_redaction_handles_nested_and_embedded_values) ... ok
+test_zero_jump_estimate_does_not_authorize_local_travel (test_enterprise.SafetyTests.test_zero_jump_estimate_does_not_authorize_local_travel) ... ok
+test_launcher_starts_four_real_services_and_cleans_them_up (test_launcher.LauncherTests.test_launcher_starts_four_real_services_and_cleans_them_up) ... [EVENT] 2026-11-19T17:19:02.620589+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-11-19T17:19:02.623991+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-11-19T17:19:02.623991+00:00 trading:TEST mcp.confirmed task=sale
+[EVENT] 2026-11-19T17:19:02.649204+00:00 trading:TEST task.completed task=sale
+[EVENT] 2026-11-19T17:19:02.658796+00:00 trading:TEST task.duplicate_recovered task=sale
+[EVENT] 2026-11-19T17:19:02.727874+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-11-19T17:19:02.746336+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-11-19T17:19:02.755939+00:00 trading:TEST task.rejected task=sale
+[EVENT] 2026-11-19T17:19:02.785049+00:00 trading:TEST task.completed task=new-assessment
+[EVENT] 2026-11-19T17:19:02.860028+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-11-19T17:19:02.862705+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-11-19T17:19:02.880942+00:00 trading:TEST mcp.confirmed task=sale
+[EVENT] 2026-11-19T17:19:02.882101+00:00 trading:TEST recovery.after_query_failed task=sale
+[EVENT] 2026-11-19T17:19:02.892976+00:00 trading:TEST task.completed task=sale
+[EVENT] 2026-11-19T17:19:02.896556+00:00 trading:TEST task.duplicate_recovered task=sale
+[EVENT] 2026-11-19T17:19:02.972960+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-11-19T17:19:02.992125+00:00 trading:TEST task.rejected task=sale
+[EVENT] 2026-11-19T17:19:03.076805+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-11-19T17:19:03.089245+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-11-19T17:19:03.089245+00:00 trading:TEST task.uncertain task=sale
+[EVENT] 2026-11-19T17:19:03.089245+00:00 trading:TEST recovery.pilot_blocked task=unsafe-retry
+[EVENT] 2026-11-19T17:19:03.392530+00:00 coordinator recovery.worker_unavailable task=one
+[EVENT] 2026-11-19T17:19:03.394544+00:00 coordinator recovery.worker_unavailable task=one
+[EVENT] 2026-11-19T17:19:03.818650+00:00 coordinator llm.reserved task=None
+[EVENT] 2026-11-19T17:19:03.825253+00:00 coordinator llm.usage task=None
+[EVENT] 2026-11-19T17:19:03.892443+00:00 coordinator llm.reserved task=None
+[EVENT] 2026-11-19T17:19:03.901696+00:00 coordinator llm.usage task=None
+[EVENT] 2026-11-19T17:19:03.957453+00:00 coordinator llm.reserved task=None
+Started PRACTICE-A mining service on 64693
+Started PRACTICE-A trading service on 64694
+Started PRACTICE-B mining service on 64695
+Started PRACTICE-B trading service on 64696
+ok
+test_missing_credentials_fail_before_workers_or_gameplay (test_launcher.LauncherTests.test_missing_credentials_fail_before_workers_or_gameplay) ... ok
+test_missing_freshness_confirmation_blocks_assessed_execution (test_launcher.LauncherTests.test_missing_freshness_confirmation_blocks_assessed_execution) ... ok
+test_overview_combines_only_actual_known_counters (test_launcher.LauncherTests.test_overview_combines_only_actual_known_counters) ... ok
+test_overview_does_not_invent_zero_for_missing_profile_counters (test_launcher.LauncherTests.test_overview_does_not_invent_zero_for_missing_profile_counters) ... ok
+test_supplied_names_supported_and_pdf_mismatch_disclosed (test_launcher.LauncherTests.test_supplied_names_supported_and_pdf_mismatch_disclosed) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 85.202s
+
+OK
+
+EXIT CODE: 0

@@ -1,0 +1,14 @@
+# MCP 2.3.0 and Groq 1.7.0 were directly verified on instructor Windows PC.
+# Student solution: direct dependencies pinned to the installed Windows environment.
+# Real loopback A2A integration verified with a2a-sdk 1.3.0; see evidence/local_verification.txt.
+mcp==2.3.0
+groq==1.7.0
+a2a-sdk==1.3.0
+pydantic==2.14.3
+requests==2.34.2
+keyring==25.7.0
+uvicorn==0.54.0
+starlette==1.10.0
+httpx==0.28.1
+httpx2==2.16.2
+jsonschema==4.26.0

@@ -1,0 +1,32 @@
+{
+  "mode": "assessed",
+  "data_dir": "runs/muna_group",
+  "fresh_nebula_pilots_confirmed": true,
+  "assignment_naming_note": "User-supplied names differ from PDF AI26-Gxx-A/B format. Instructor acceptance is not verified.",
+  "model": "openai/gpt-oss-20b",
+  "objective": "Coordinate MunaGroup_Fahid and MunaGroup_Abdullah. Both pilots should contribute to legitimate local mining mission revenue and genuine exchange sales of surplus ore. Prefer available supply missions, avoid depleted deposits, reserve mission cargo, and minimize spending and travel.",
+  "pilots": [
+    {
+      "username": "MunaGroup_Fahid",
+      "workers": {
+        "mining": "http://127.0.0.1:9997",
+        "trading": "http://127.0.0.1:9998"
+      }
+    },
+    {
+      "username": "MunaGroup_Abdullah",
+      "workers": {
+        "mining": "http://127.0.0.1:9999",
+        "trading": "http://127.0.0.1:10000"
+      }
+    }
+  ],
+  "safety": {
+    "min_hull_fraction": 0.7,
+    "fuel_reserve_fraction": 0.2,
+    "max_sale_quantity": 40,
+    "max_observation_age_seconds": 180,
+    "max_actions": 100,
+    "allow_jump": false
+  }
+}

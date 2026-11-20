@@ -1,0 +1,10 @@
+{
+  "group_id": null,
+  "students": [{"name": null, "student_id": null}, {"name": null, "student_id": null}],
+  "pilots": [
+    {"username": null, "public_url": null, "starting_empire_verified": null},
+    {"username": null, "public_url": null, "starting_empire_verified": null}
+  ],
+  "exchange_sale_evidence": [],
+  "note": "Fill only verified public information. Never include passwords, keys, registration codes or sessions."
+}

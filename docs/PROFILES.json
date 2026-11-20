@@ -1,0 +1,17 @@
+{
+  "group_label": "MunaGroup",
+  "assigned_course_group_number": null,
+  "students": [
+    {"name": "Fahid Imran", "student_id": "23i-0061"},
+    {"name": "Abdullah Qadri", "student_id": "23i-0089"}
+  ],
+  "pilots": [
+    {"username": "MunaGroup_Fahid", "public_url": "https://spacemolt.com/player/MunaGroup_Fahid", "starting_empire_verified": null},
+    {"username": "MunaGroup_Abdullah", "public_url": "https://spacemolt.com/player/MunaGroup_Abdullah", "starting_empire_verified": null}
+  ],
+  "assignment_naming_matches_pdf": false,
+  "instructor_acceptance_of_different_names": "Not verified",
+  "exchange_sale_evidence": [],
+  "submission_scope": "Partial submission of completed implementation and offline verification. Live gameplay and measured baseline results are not verified.",
+  "note": "Student names, IDs and pilot usernames supplied by the group. Assigned course group number and individual contribution split were not supplied. Starting empire/account eligibility and genuine sale evidence remain unverified."
+}

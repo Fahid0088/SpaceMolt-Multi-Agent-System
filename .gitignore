@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+*.sqlite*
+credentials*
+*.log
+logs/*.jsonl
+logs/*.db
+runs/
+submission/
+config.json
+config.assessed.json
+config.baseline.json
+config.practice.json

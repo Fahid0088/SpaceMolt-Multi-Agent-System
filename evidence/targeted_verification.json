@@ -1,0 +1,11 @@
+{
+  "record_source": "Actual assistant tool execution recorded during this session on 20 November 2026",
+  "command": "python -B -m unittest tests.test_diagnostics tests.test_enterprise -q",
+  "tests_run": 35,
+  "duration_seconds": 0.651,
+  "exit_code": 0,
+  "result": "OK",
+  "scope": "Targeted offline diagnostics, connection retry, credential rejection, safety, task persistence, budget and recovery tests",
+  "authenticated_live_gameplay_verified": false,
+  "note": "This summarizes the actual recorded targeted run; it is not a fabricated test transcript or a claim that live gameplay passed. The separately captured full-suite transcript is an earlier verification run."
+}

@@ -1,0 +1,19 @@
+{
+  "mode": "practice",
+  "data_dir": "runs/practice",
+  "fresh_nebula_pilots_confirmed": false,
+  "model": "openai/gpt-oss-20b",
+  "objective": "Earn legitimate mining mission revenue and sell mined surplus into real exchange bids. Both pilots must contribute. Preserve fuel and cargo safety; minimize spending and travel.",
+  "pilots": [
+    {"username": "PRACTICE-A", "workers": {"mining": "http://127.0.0.1:9997", "trading": "http://127.0.0.1:9998"}},
+    {"username": "PRACTICE-B", "workers": {"mining": "http://127.0.0.1:9999", "trading": "http://127.0.0.1:10000"}}
+  ],
+  "safety": {
+    "min_hull_fraction": 0.7,
+    "fuel_reserve_fraction": 0.2,
+    "max_sale_quantity": 40,
+    "max_observation_age_seconds": 90,
+    "max_actions": 100,
+    "allow_jump": false
+  }
+}
