@@ -116,7 +116,7 @@ def restore_previous(config):
 
 def seed_credentials(config,need_model):
     import keyring
-    variables={'MunaGroup_Fahid':'SPACEMOLT_PASSWORD_FAHID','MunaGroup_Abdullah':'SPACEMOLT_PASSWORD_ABDULLAH'}
+    variables={'Muna_Fahid':'SPACEMOLT_PASSWORD_FAHID','Muna_Abdullah':'SPACEMOLT_PASSWORD_ABDULLAH'}
     for pilot in config['pilots']:
         variable=variables.get(pilot['username'])
         if not variable:
@@ -138,9 +138,15 @@ def seed_credentials(config,need_model):
 def run_cloud(config_path,action):
     from run_assignment import check_connections,run_group,stop_process
     import subprocess,sys
-    config=load(config_path)
+    config=load(config_path,require_fresh=False)
     if not (Path(config['data_dir'])/'cloud-restored.ok').exists():
         raise RuntimeError('Cloud state restoration must succeed before checks or gameplay')
+    if action=='one-decision' and not config.get('fresh_nebula_pilots_confirmed'):
+        if os.getenv('SPACEMOLT_FRESH_NEBULA_CONFIRMED','').lower()!='true':
+            raise ValueError('Confirm fresh Nebula pilots in the manual workflow input before gameplay')
+        settings=json.loads(Path(config_path).read_text(encoding='utf-8-sig'))
+        settings['fresh_nebula_pilots_confirmed']=True
+        Path(config_path).write_text(json.dumps(settings,indent=2)+'\n',encoding='utf-8')
     seed_credentials(config,need_model=action=='one-decision')
     # Hard bound the read-only check in case an SDK cleanup stalls after timeout.
     child=subprocess.Popen([sys.executable,'-B',str(ROOT/'run_assignment.py'),'check','--direct-check','--config',str(config_path)],cwd=ROOT)
@@ -176,7 +182,7 @@ def main():
     parser.add_argument('--config',type=Path,default=ROOT/'config.group.json')
     args=parser.parse_args()
     os.chdir(ROOT)
-    config=load(args.config,require_fresh=args.command in ('check','one-decision'))
+    config=load(args.config,require_fresh=False)
     try:
         if args.command=='restore':
             restore_previous(config)

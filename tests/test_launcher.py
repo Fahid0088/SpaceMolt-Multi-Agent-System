@@ -14,7 +14,7 @@ from run_assignment import require_credentials, workers,port_open
 class LauncherTests(unittest.TestCase):
     def test_supplied_names_supported_and_pdf_mismatch_disclosed(self):
         config=load(ROOT/'config.group.json',require_fresh=False)
-        self.assertEqual([p['username'] for p in config['pilots']],['MunaGroup_Fahid','MunaGroup_Abdullah'])
+        self.assertEqual([p['username'] for p in config['pilots']],['Muna_Fahid','Muna_Abdullah'])
         self.assertFalse(config['assignment_names_match'])
 
     def test_missing_freshness_confirmation_blocks_assessed_execution(self):
@@ -38,12 +38,12 @@ class LauncherTests(unittest.TestCase):
         text=overview(config,[],{'requests':0})
         self.assertIn('Unknown',text)
         self.assertIn('No baseline run was supplied',text)
-        self.assertIn('https://spacemolt.com/player/MunaGroup_Fahid',text)
+        self.assertIn('https://spacemolt.com/player/Muna_Fahid',text)
 
     def test_overview_combines_only_actual_known_counters(self):
         config=load(ROOT/'config.group.json',require_fresh=False)
         events=[]
-        for name,ore in [('MunaGroup_Fahid',8),('MunaGroup_Abdullah',12)]:
+        for name,ore in [('Muna_Fahid',8),('Muna_Abdullah',12)]:
             events.append({'event':'mcp.response','data':{'action':'get_status','response':{'player':{'username':name,'stats':{'ore_mined':ore}}}}})
         text=overview(config,events,{'requests':0})
         self.assertIn('| ore_mined | 8 | 12 | 20 |',text)

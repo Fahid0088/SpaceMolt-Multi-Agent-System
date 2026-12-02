@@ -6,8 +6,8 @@
     {"name": "Abdullah Qadri", "student_id": "23i-0089"}
   ],
   "pilots": [
-    {"username": "MunaGroup_Fahid", "public_url": "https://spacemolt.com/player/MunaGroup_Fahid", "starting_empire_verified": null},
-    {"username": "MunaGroup_Abdullah", "public_url": "https://spacemolt.com/player/MunaGroup_Abdullah", "starting_empire_verified": null}
+    {"username": "Muna_Fahid", "public_url": "https://spacemolt.com/player/Muna_Fahid", "starting_empire_verified": null},
+    {"username": "Muna_Abdullah", "public_url": "https://spacemolt.com/player/Muna_Abdullah", "starting_empire_verified": null}
   ],
   "assignment_naming_matches_pdf": false,
   "instructor_acceptance_of_different_names": "Not verified",

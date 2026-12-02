@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import getpass
 import json
+import re
 from typing import Any
 import requests
 import keyring
@@ -20,6 +21,12 @@ import keyring
 API = 'https://game.spacemolt.com/api/v2'
 VAULT = 'spacemolt-course-test'  # Reuses instructor's previously tested Windows keyring entry.
 TIMEOUT = 35
+
+class APIError(RuntimeError):
+    def __init__(self,status,code):
+        self.status=status
+        self.code=str(code or 'unknown')[:90]
+        super().__init__(f'SpaceMolt HTTP {status}: error={self.code}')
 
 def first_field(obj: Any, names: set[str], depth: int = 0) -> str | None:
     if depth > 8: return None
@@ -53,12 +60,14 @@ class APIClient:
         if not r.ok or obj.get('error') or obj.get('success') is False:
             code=obj.get('error')
             if isinstance(code,dict): code=code.get('code') or 'error'
-            raise RuntimeError(f'SpaceMolt HTTP {r.status_code}: error={str(code or "unknown")[:90]}')
+            raise APIError(r.status_code,code)
         return obj
     def action(self,tool,action,payload=None):
         return self._parse(self.s.post(API+f'/{tool}/{action}',json=payload or {},timeout=TIMEOUT))
 
 def registration(username,empire):
+    if re.fullmatch(r'AI26-Gx+-[AB]',username,re.IGNORECASE):
+        raise SystemExit('Gxx is a placeholder. Replace xx with your assigned course group number before registering. No request was sent.')
     print('Get registration code from https://spacemolt.com/dashboard')
     print('Registration is a real account-creation action; use a NEW username.')
     code=getpass.getpass('Registration code (hidden): ').strip().strip('`')
@@ -103,6 +112,13 @@ def main():
     p.add_argument('--username',required=True)
     p.add_argument('--empire',default='nebula')
     a=p.parse_args()
-    if a.action=='register': registration(a.username,a.empire)
-    else: status(a.username)
+    try:
+        if a.action=='register': registration(a.username,a.empire)
+        else: status(a.username)
+    except APIError as exc:
+        if a.action=='register' and exc.code=='username_taken':
+            raise SystemExit(f'{a.username} is already registered. This attempt did not create a new pilot. If you own that pilot, recover its password through the dashboard; otherwise use your assigned group name. Do not repeatedly register the same name.') from None
+        raise SystemExit(str(exc)) from None
+    except requests.RequestException as exc:
+        raise SystemExit('Network request failed ('+type(exc).__name__+'). If registering, check your dashboard before retrying: the server may already have created the pilot.') from None
 if __name__=='__main__': main()

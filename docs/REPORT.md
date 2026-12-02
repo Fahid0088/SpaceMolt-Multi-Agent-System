@@ -4,18 +4,20 @@ Prepared for the FAST-NUCES Agentic AI Assignment 3. Submission scope: work comp
 
 | Group member | Student ID | Configured pilot |
 |---|---|---|
-| Fahid Imran | 23i-0061 | MunaGroup_Fahid |
-| Abdullah Qadri | 23i-0089 | MunaGroup_Abdullah |
+| Fahid Imran | 23i-0061 | Muna_Fahid |
+| Abdullah Qadri | 23i-0089 | Muna_Abdullah |
 
 Group label: **MunaGroup**. The assigned numeric course group ID and individual contribution split were not provided; neither is inferred in this report.
 
 ## Submission status
 
+**Pilot name update, 2 December 2026:** the group selected `Muna_Fahid` and `Muna_Abdullah` for registration. Earlier `MunaGroup_*` configuration names and historical connection records were not proof that those pilots had been created. New registration/account eligibility is still unverified. The same group budget directory is retained; no assessed ledger is reset by this naming update.
+
 **2 December 2026 follow-up:** local connection checks still did not establish a successful live login. An optional manually started GitHub Windows workflow was added as a separate execution route. It restores prior cloud task/budget state, refuses to reset missing ledgers, uses repository secrets through the runner's OS vault, and produces downloadable state and submission artifacts. The owner must configure those secrets privately. Hosted live gameplay remains unverified. A later targeted offline run passed 45 tests; see `evidence/cloud_verification.json` and its captured transcript. Local read-only checks now also have a hard process-level timeout to stop SDK shutdown stalls.
 
 This is a partial submission of the implemented system, runnable source, Windows launcher, pinned dependencies, architecture, deterministic baseline implementation and offline verification. Successful authenticated live gameplay, economic results and a measured baseline comparison have **not** been verified. Missing measurements are reported as unknown, not as observed zero values.
 
-The configured public profiles are [MunaGroup_Fahid](https://spacemolt.com/player/MunaGroup_Fahid) and [MunaGroup_Abdullah](https://spacemolt.com/player/MunaGroup_Abdullah). These names were supplied by the group and differ from the PDF's AI26-Gxx-A/B naming convention. Instructor acceptance and fresh Nebula account eligibility have not been independently verified. The configuration's freshness confirmation is a user declaration, not proof from the game.
+The configured public profiles are [Muna_Fahid](https://spacemolt.com/player/Muna_Fahid) and [Muna_Abdullah](https://spacemolt.com/player/Muna_Abdullah). These names were supplied by the group and differ from the PDF's AI26-Gxx-A/B naming convention. Instructor acceptance and fresh Nebula account eligibility have not been independently verified. The configuration's freshness confirmation is a user declaration, not proof from the game.
 
 ## Implemented design and strategy
 

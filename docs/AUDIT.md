@@ -2,7 +2,7 @@
 
 | PDF requirement | Implementation/evidence | Remaining real-world work |
 |---|---|---|
-| Exactly two students/fresh Nebula group pilots | Two supplied identities configured; freshness confirmation and live username/empire checks retained; nonstandard naming explicitly disclosed | User's MunaGroup_Fahid/MunaGroup_Abdullah names differ from PDF. Confirm instructor acceptance, account eligibility and student/group details |
+| Exactly two students/fresh Nebula group pilots | Two supplied identities configured; freshness confirmation and live username/empire checks retained; nonstandard naming explicitly disclosed | User's Muna_Fahid/Muna_Abdullah names differ from PDF. Confirm instructor acceptance, account eligibility and student/group details |
 | Three substantive roles; independent A2A | Coordinator plus resource/trading policies; four worker processes; real local A2A test | Show useful live role decisions during assessed run |
 | Authenticated MCP v2 gameplay | Initialization, paginated discovery, schema validation, credential vault login, query/action/after-state path | Validate current server schemas and demonstrate authenticated productive action; network connection failed here |
 | LLM autonomy | Groq selects among grounded role proposals, supplies rationale; no per-action human approval | Configure private key and verify useful live allocation |

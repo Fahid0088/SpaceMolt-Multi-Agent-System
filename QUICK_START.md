@@ -1,6 +1,13 @@
 # Easiest way to run your assignment
 
-Configured pilots: **MunaGroup_Fahid** and **MunaGroup_Abdullah**.
+Configured pilots: **Muna_Fahid** and **Muna_Abdullah**.
+
+The group requested these exact pilot names on 2 December 2026. To create them, run the two commands below **only if you do not already own these pilots**. Each command prompts privately for your dashboard registration code and saves the generated password in the Windows credential vault. After both succeed, menu **1** can confirm that these newly registered accounts are Nebula pilots. If registration times out or reports an existing username, check the dashboard before retrying. These names remain a disclosed deviation from the PDF naming format.
+
+```powershell
+.\.venv\Scripts\python.exe examples\pilot_setup.py register --username Muna_Fahid --empire nebula
+.\.venv\Scripts\python.exe examples\pilot_setup.py register --username Muna_Abdullah --empire nebula
+```
 
 Group members: **Fahid Imran (23i-0061)** and **Abdullah Qadri (23i-0089)**.
 
@@ -10,7 +17,7 @@ Prepared on 2 December 2026; hosted live execution is not yet verified. This run
 
 1. In your repository, open **Settings → Secrets and variables → Actions → New repository secret**. Add `SPACEMOLT_PASSWORD_FAHID`, `SPACEMOLT_PASSWORD_ABDULLAH`, and `GROQ_API_KEY`. Values are the two generated pilot passwords and your private Groq key; enter them only in GitHub's secret fields.
 2. Open **Actions → SpaceMolt cloud check and run → Run workflow** on `main`. Leave `action` as **check**. It only tests both pilot logins and uses no LLM request.
-3. If that run passes, start the workflow again with **one-decision**. This is real autonomous execution and can change game state. It chooses one bounded action, subject to the shared runtime, model budget, schema and ship-safety checks.
+3. If that run passes, start the workflow again with **one-decision** and confirm **fresh_nebula_confirmed** only if both pilots were newly registered for this assignment in Nebula. This is real autonomous execution and can change game state. It chooses one bounded action, subject to the shared runtime, model budget, schema and ship-safety checks.
 4. Download **spacemolt-submission-attempt-N** from the run's artifacts for actual logs/report/source. **spacemolt-state-attempt-N** retains durable task/budget records for the next cloud run. Keep it; a missing or expired ledger blocks subsequent runs rather than resetting your allowance. Reruns create separate artifacts instead of deleting the earlier state.
 
 Use one assessed ledger across local/cloud execution. The initial local runs here never reached assessed gameplay or model planning; if you later run assessed work locally, migrate its actual ledger before resuming in the cloud. Do not run an independent local coordinator alongside the cloud workflow. If a cloud run is interrupted during a mutation, inspect/reconcile its saved state before continuing. Keep artifacts and include any cloud results honestly in the assignment. Do not delete state to evade the group caps.

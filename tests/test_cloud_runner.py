@@ -13,7 +13,7 @@ from scripts.cloud_runner import state_bytes,restore_bytes,restore_previous,seed
 
 
 def config(directory):
-    return {'data_dir':str(directory),'pilots':[{'username':'MunaGroup_Fahid'},{'username':'MunaGroup_Abdullah'}]}
+    return {'data_dir':str(directory),'pilots':[{'username':'Muna_Fahid'},{'username':'Muna_Abdullah'}]}
 
 
 def response(data):
@@ -27,7 +27,7 @@ class CloudTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             original=config(Path(directory)/'one')
             restored=config(Path(directory)/'two')
-            job={'task_id':'one','pilot':'MunaGroup_Fahid','kind':'assess'}
+            job={'task_id':'one','pilot':'Muna_Fahid','kind':'assess'}
             Memory(original['data_dir']).claim(job,'mining')
             Limits(original['data_dir']).reserve('fixture',123)
             restore_bytes(restored,state_bytes(original))
@@ -109,6 +109,7 @@ class CloudTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             cfg=json.loads((ROOT/'config.group.json').read_text(encoding='utf-8'))
             cfg['data_dir']=directory
+            cfg['fresh_nebula_pilots_confirmed']=True
             path=Path(directory)/'config.json'
             path.write_text(json.dumps(cfg),encoding='utf-8')
             with patch('scripts.cloud_runner.seed_credentials') as seed:

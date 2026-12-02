@@ -5,14 +5,14 @@ Unknown means that this exact counter field was not present in captured typed ob
 
 ## Group pilots
 
-- [MunaGroup_Fahid](https://spacemolt.com/player/MunaGroup_Fahid)
-- [MunaGroup_Abdullah](https://spacemolt.com/player/MunaGroup_Abdullah)
+- [Muna_Fahid](https://spacemolt.com/player/Muna_Fahid)
+- [Muna_Abdullah](https://spacemolt.com/player/Muna_Abdullah)
 
 PDF account-name format matches: False. Instructor acceptance of different names is not verified.
 
 ## Latest observed counters
 
-| Exact game counter field | MunaGroup_Fahid | MunaGroup_Abdullah | Combined |
+| Exact game counter field | Muna_Fahid | Muna_Abdullah | Combined |
 |---|---:|---:|---:|
 | credits_earned | Unknown | Unknown | Unknown |
 | credits_spent | Unknown | Unknown | Unknown |

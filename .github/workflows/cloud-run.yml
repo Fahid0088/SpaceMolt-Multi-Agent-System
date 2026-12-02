@@ -11,6 +11,11 @@ on:
         options:
           - check
           - one-decision
+      fresh_nebula_confirmed:
+        description: "For one-decision: both configured pilots were newly registered for this assignment in Nebula"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -53,6 +58,7 @@ jobs:
           SPACEMOLT_PASSWORD_FAHID: ${{ secrets.SPACEMOLT_PASSWORD_FAHID }}
           SPACEMOLT_PASSWORD_ABDULLAH: ${{ secrets.SPACEMOLT_PASSWORD_ABDULLAH }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SPACEMOLT_FRESH_NEBULA_CONFIRMED: ${{ inputs.fresh_nebula_confirmed }}
         run: python -B -m scripts.cloud_runner one-decision
       - name: Export durable state and sanitized submission
         if: always() && steps.restore.outcome == 'success'
