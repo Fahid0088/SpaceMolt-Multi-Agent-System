@@ -1,0 +1,64 @@
+{
+  "audit_date_local": "2026-12-02",
+  "scope": "Local saved-artifact audit; no new gameplay, model call or independent public-profile verification",
+  "source": "runs/muna_group/events.jsonl",
+  "source_sha256": "5d5a5391b344abf217f837ee1c03fb58abec7dc8a3494725173843b47ab43b4c",
+  "event_count": 225,
+  "first_event_utc": "2026-12-02T09:46:44.042954+00:00",
+  "last_event_utc": "2026-12-02T10:08:16.932413+00:00",
+  "event_counts": {
+    "run.started": 5,
+    "a2a.dispatch": 13,
+    "a2a.received": 13,
+    "recovery.connection_retry": 3,
+    "task.rejected": 2,
+    "a2a.result": 12,
+    "run.stopped": 4,
+    "mcp.initialized": 11,
+    "mcp.authenticated": 11,
+    "mcp.call": 67,
+    "mcp.response": 67,
+    "task.completed": 11,
+    "llm.reserved": 2,
+    "llm.usage": 1,
+    "decision.selected": 1,
+    "decision.execute": 1,
+    "mcp.confirmed": 1
+  },
+  "saved_action_receipts": [
+    {
+      "time_utc": "2026-12-02T10:04:12.766866+00:00",
+      "task_id": "cc6b8cd1-2ff7-4d21-8ec9-0d575c1fbe69",
+      "agent": "mining:Muna_Fahid",
+      "action": "undock",
+      "saved_response_excerpt": {
+        "details": {
+          "action": "undock"
+        },
+        "docked_at": null
+      },
+      "economic_result_demonstrated": false
+    }
+  ],
+  "offline_game_responses": "Synthetic fixtures, excluded from gameplay results",
+  "economic_results_verified": false,
+  "public_profiles_verified_in_this_audit": false,
+  "registration_receipt_verified": false,
+  "economic_counters": "Unknown",
+  "baseline_comparison": "Not measured",
+  "open_ledger_sessions": 1,
+  "last_completed_run_summary": {
+    "requests": 2,
+    "charged_tokens": 47716,
+    "known_input_tokens": 1350,
+    "known_output_tokens": 161,
+    "calls_with_unknown_usage": 1,
+    "runtime_seconds": 294.58381724357605
+  },
+  "corrections": [
+    "Previous packaged events were stale (111 entries, ending 2026-12-02T09:51:49.812557+00:00).",
+    "250-credit balances are observed balances, not proof of starting credits or earnings.",
+    "Saved artifacts include a model usage record and one undock receipt; neither proves productive economic results.",
+    "Historical test transcripts use synthetic game responses."
+  ]
+}

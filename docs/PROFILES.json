@@ -2,32 +2,23 @@
   "group_label": "MunaGroup",
   "assigned_course_group_number": null,
   "students": [
-    {
-      "name": "Fahid Imran",
-      "student_id": "23i-0061"
-    },
-    {
-      "name": "Abdullah Qadri",
-      "student_id": "23i-0089"
-    }
+    {"name": "Fahid Imran", "student_id": "23i-0061", "pilot": "Muna_Fahid"},
+    {"name": "Abdullah Qadri", "student_id": "23i-0089", "pilot": "Muna_Abdullah"}
   ],
   "pilots": [
-    {
-      "username": "Muna_Fahid",
-      "public_url": "https://spacemolt.com/player/Muna_Fahid",
-      "starting_empire_verified": true,
-      "empire_verification": "Authenticated MCP get_status, 2026-12-02: nebula; registrations reported successful by group"
-    },
-    {
-      "username": "Muna_Abdullah",
-      "public_url": "https://spacemolt.com/player/Muna_Abdullah",
-      "starting_empire_verified": true,
-      "empire_verification": "Authenticated MCP get_status, 2026-12-02: nebula; registrations reported successful by group"
-    }
+    {"username": "Muna_Fahid", "public_url": "https://spacemolt.com/player/Muna_Fahid", "empire": "nebula",
+     "live_game_stats_2026_12_02_2209_PKT": {"earned": 2117, "spent": 1448, "mined": 105, "trades": 11, "explored": 2, "distance_au": 885}},
+    {"username": "Muna_Abdullah", "public_url": "https://spacemolt.com/player/Muna_Abdullah", "empire": "nebula",
+     "live_game_stats_2026_12_02_2209_PKT": {"earned": 2109, "spent": 70, "mined": 4, "trades": 7, "explored": 1, "distance_au": 421}}
   ],
-  "assignment_naming_matches_pdf": false,
-  "instructor_acceptance_of_different_names": "Not verified",
-  "exchange_sale_evidence": [],
-  "submission_scope": "Partial submission of completed implementation and offline verification. Live gameplay and measured baseline results are not verified.",
-  "note": "Student names, IDs and exact pilot usernames supplied by the group. Both new registrations succeeded and both authenticated MCP checks verified Nebula on 2026-12-02. Assigned course group number, contribution split and genuine sale evidence remain unverified."
+  "combined": {"credits_earned": 4226, "credits_spent": 1518, "ore_mined": 109, "trades_completed": 18,
+               "distance_au": 1306, "systems_explored": 3, "expected_competition_marks": 23},
+  "stats_source": "SpaceMolt MCP get_player 'Stats:' line read by the system (event run.objective_met, runs/final/events.jsonl). Public Service Record pages lagged during the run.",
+  "exchange_sale_evidence": [
+    {"time_utc": "2026-12-02T15:58:46", "pilot": "Muna_Abdullah", "item": "trade_crystal", "quantity": 1, "price_each": 61, "counterparty": "IFV Alembic"},
+    {"time_utc": "2026-12-02T15:59:47", "pilot": "Muna_Fahid", "item": "trade_crystal", "quantity": 1, "price_each": 61, "counterparty": "IFV Alembic"},
+    {"time_utc": "2026-12-02T16:17:16", "pilot": "Muna_Fahid", "item": "liquid_oxygen", "quantity": 8, "price_each": 2, "counterparty": "Arthur 'Artificer' Artis"},
+    {"time_utc": "2026-12-02T16:44:46", "pilot": "Muna_Fahid", "item": "methane_ice", "quantity": 1, "price_each": 36, "counterparty": "ILC Purser"}
+  ],
+  "assignment_naming_matches_pdf": false
 }

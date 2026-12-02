@@ -1,10 +1,10 @@
 {
-  "pilot": "Muna_Fahid",
+  "pilot": "Muna_Abdullah",
   "stage": "MCP connection / initialization / discovery",
   "errors": [
     {
-      "type": "ConnectError",
-      "message": "[Errno 11001] getaddrinfo failed"
+      "type": "MCPError",
+      "message": "SDK request failed; see the exception type"
     }
   ]
 }

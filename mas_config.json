@@ -1,0 +1,31 @@
+{
+  "data_dir": "runs/final",
+  "pilots": ["Muna_Fahid", "Muna_Abdullah"],
+  "workers": {
+    "mining": "http://127.0.0.1:9101",
+    "trading": "http://127.0.0.1:9102"
+  },
+  "objective": "Team goal for two fresh Nebula pilots: combined Credits Earned >= 2000, Ore Mined >= 30, at least one genuine exchange sale, Systems Explored >= 2, while keeping Credits Spent under 1500 and Distance Traveled under 1500 AU. Prefer station supply missions (mine ore, return, complete), cheap market-participation missions, instant sales into real buy orders, and exactly one jump per pilot to a different adjacent system.",
+  "limits": {
+    "max_runtime_minutes": 120,
+    "max_decisions_per_pilot": 30,
+    "max_llm_requests": 300,
+    "max_llm_tokens": 250000,
+    "llm_requests_per_minute": 2,
+    "max_total_spend_credits": 1600,
+    "_spend_note": "Raised from 300 to 1600 after live observation: every asteroid belt within reach was depleted by other players; the only rich deposit (Gold Run cryobelt, ~960 ice) needs an Ice Harvester I (~1250cr).",
+    "max_unit_buy_price": 12,
+    "max_jumps_per_pilot": 1,
+    "max_team_distance_au": 1450,
+    "stop_when_targets_met": true,
+    "min_hull_fraction": 0.6,
+    "min_fuel_fraction": 0.3,
+    "max_mines_per_run": 40,
+    "observation_max_age_seconds": 180
+  },
+  "prior_assessed_usage": {
+    "_note": "Earlier assessed attempts (runs/muna_group) used 2 LLM requests; 47,716 tokens were conservatively charged there. Counted against the caps here for honesty.",
+    "requests": 2,
+    "tokens": 47716
+  }
+}

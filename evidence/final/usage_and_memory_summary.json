@@ -1,0 +1,308 @@
+{
+  "llm_calls_by_provider": [
+    {
+      "provider": "groq-1",
+      "model": "openai/gpt-oss-120b",
+      "requests": 53,
+      "ok": 53,
+      "input_tokens": 67023,
+      "output_tokens": 10500
+    },
+    {
+      "provider": "groq-2",
+      "model": "openai/gpt-oss-20b",
+      "requests": 1,
+      "ok": 1,
+      "input_tokens": 1346,
+      "output_tokens": 175
+    }
+  ],
+  "prior_assessed_usage": {
+    "_note": "Earlier assessed attempts (runs/muna_group) used 2 LLM requests; 47,716 tokens were conservatively charged there. Counted against the caps here for honesty.",
+    "requests": 2,
+    "tokens": 47716
+  },
+  "sessions": [
+    {
+      "id": 1,
+      "started": 1796226066.4767568,
+      "ended": 1796226086.541503
+    },
+    {
+      "id": 2,
+      "started": 1796226418.6011782,
+      "ended": 1796226512.644325
+    },
+    {
+      "id": 3,
+      "started": 1796226744.718863,
+      "ended": 1796226872.3712485
+    },
+    {
+      "id": 4,
+      "started": 1796226909.1789393,
+      "ended": 1796227398.279725
+    },
+    {
+      "id": 5,
+      "started": 1796227520.847647,
+      "ended": 1796227910.119552
+    },
+    {
+      "id": 6,
+      "started": 1796227924.6668348,
+      "ended": 1796228021.0613694
+    },
+    {
+      "id": 7,
+      "started": 1796228039.2030587,
+      "ended": 1796228379.084196
+    },
+    {
+      "id": 8,
+      "started": 1796228392.7227843,
+      "ended": 1796228866.4670734
+    },
+    {
+      "id": 9,
+      "started": 1796228891.6050577,
+      "ended": 1796228891.6050577
+    },
+    {
+      "id": 10,
+      "started": 1796229235.8788416,
+      "ended": 1796229776.251528
+    },
+    {
+      "id": 11,
+      "started": 1796229814.8749719,
+      "ended": 1796230121.1370194
+    },
+    {
+      "id": 12,
+      "started": 1796230153.5898514,
+      "ended": 1796230352.7862172
+    },
+    {
+      "id": 13,
+      "started": 1796230405.372635,
+      "ended": 1796230562.764732
+    },
+    {
+      "id": 14,
+      "started": 1796230677.6367252,
+      "ended": 1796231269.6381643
+    },
+    {
+      "id": 15,
+      "started": 1796231295.031021,
+      "ended": 1796231399.5630424
+    }
+  ],
+  "runtime_seconds": 3929.9095873832703,
+  "tasks": [
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "mining",
+      "kind": "mining_run",
+      "status": "done",
+      "n": 1
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "mining",
+      "kind": "mining_run",
+      "status": "failed",
+      "n": 1
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "trading",
+      "kind": "accept_missions",
+      "status": "done",
+      "n": 3
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "trading",
+      "kind": "complete_missions",
+      "status": "done",
+      "n": 3
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "trading",
+      "kind": "dock",
+      "status": "done",
+      "n": 2
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "trading",
+      "kind": "explore_jump",
+      "status": "failed",
+      "n": 2
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "trading",
+      "kind": "market_buy",
+      "status": "done",
+      "n": 2
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "trading",
+      "kind": "market_buy",
+      "status": "failed",
+      "n": 2
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "trading",
+      "kind": "observe",
+      "status": "done",
+      "n": 25
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "trading",
+      "kind": "observe",
+      "status": "failed",
+      "n": 1
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "role": "trading",
+      "kind": "sell_cargo",
+      "status": "done",
+      "n": 4
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "mining",
+      "kind": "mining_run",
+      "status": "done",
+      "n": 4
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "mining",
+      "kind": "mining_run",
+      "status": "failed",
+      "n": 4
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "trading",
+      "kind": "accept_missions",
+      "status": "done",
+      "n": 4
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "trading",
+      "kind": "buy_equipment",
+      "status": "done",
+      "n": 1
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "trading",
+      "kind": "complete_missions",
+      "status": "done",
+      "n": 2
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "trading",
+      "kind": "dock",
+      "status": "done",
+      "n": 2
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "trading",
+      "kind": "dock",
+      "status": "failed",
+      "n": 1
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "trading",
+      "kind": "explore_jump",
+      "status": "failed",
+      "n": 3
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "trading",
+      "kind": "market_buy",
+      "status": "done",
+      "n": 6
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "trading",
+      "kind": "observe",
+      "status": "done",
+      "n": 22
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "trading",
+      "kind": "sell_cargo",
+      "status": "done",
+      "n": 4
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "role": "trading",
+      "kind": "store_cargo",
+      "status": "done",
+      "n": 2
+    }
+  ],
+  "missions_completed": [
+    {
+      "pilot": "Muna_Fahid",
+      "mission_id": "fa0bf0162e806800e0affdd2958e171f",
+      "completed": 1796228176.9844441
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "mission_id": "19004f1aa2cc218d27a00c46639cf506",
+      "completed": 1796228248.8243663
+    },
+    {
+      "pilot": "Muna_Fahid",
+      "mission_id": "a3788873efa90ce64599910a8826e18d",
+      "completed": 1796228296.6813176
+    },
+    {
+      "pilot": "Muna_Abdullah",
+      "mission_id": "d0a8d57030003bb129d6c822fa0b3cc4",
+      "completed": 1796228837.1072052
+    }
+  ],
+  "live_game_stats": {
+    "stats:Muna_Fahid": {
+      "earned": 2117,
+      "spent": 1448,
+      "mined": 105,
+      "trades": 11,
+      "explored": 2,
+      "distance": 885,
+      "playtime": 7500
+    },
+    "stats:Muna_Abdullah": {
+      "earned": 2109,
+      "spent": 70,
+      "mined": 4,
+      "trades": 7,
+      "explored": 1,
+      "distance": 421,
+      "playtime": 7080
+    }
+  }
+}

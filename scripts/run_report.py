@@ -37,6 +37,7 @@ def overview(config,events,usage,baseline=None):
     first,last=snapshots(events,names)
     rows=['# Generated run evidence summary','',
           'Generated from saved MCP responses and shared accounting, not a claim of live public-profile verification.',
+          'Offline verification transcripts use synthetic game responses and are not gameplay results. See docs/REPORT.md for evidence limits.',
           'Unknown means that this exact counter field was not present in captured typed observations. No missing values are filled with zero.','',
           '## Group pilots','']
     rows.extend('- ['+name+'](https://spacemolt.com/player/'+name+')' for name in names)
@@ -53,6 +54,9 @@ def overview(config,events,usage,baseline=None):
     rows.extend(['','## Recorded execution','',
                  'Server-confirmed action records: '+str(len(confirmed))+'. State-changing action records: '+str(len(mutations))+'.',
                  'An acknowledgement is not automatically a filled sale or an earned statistic. Confirm the receipt and public counter.','',
+                 'Confirmed actions in this saved log: '+json.dumps([{'pilot':e.get('data',{}).get('pilot'), 'action':e.get('data',{}).get('action'), 'time_utc':e.get('time_utc')} for e in confirmed])+'.',
+                 'A state-changing action such as undocking does not establish mining, revenue or a filled trade.',
+                 'Runtime is an accounting snapshot and may include an open session; it is not a final duration or proof of productive activity.','',
                  '## Shared model/runtime ledger','', '```json',json.dumps(usage,indent=2),'```','',
                  '## Baseline comparison',''])
     if baseline:

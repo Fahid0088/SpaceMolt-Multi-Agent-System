@@ -1,13 +1,15 @@
-# Evidence status
+# Evidence status ? corrected 2 December 2026
 
-`local_verification.txt` is an actual captured run of dependency consistency, source parsing, instructor self-tests and the regression suite. The suite includes two independent OS worker processes communicating over real loopback A2A and restart/replay recovery. Game responses in these tests are explicitly synthetic.
+This is a partial submission. No earned-credit, mining, filled-sale, mission-reward or measured baseline result is demonstrated.
 
-The implementation session attempted unauthenticated MCP tool discovery at `https://game.spacemolt.com/mcp/v2`, then retried outside the network sandbox. The first attempt failed to connect and the retry timed out during TLS. An official OpenAPI download also timed out. These failures do not establish that the service is universally unavailable. Published official documentation was accessible through web lookup.
+## Offline tests
 
-No pilot account was created and no successful authenticated gameplay, real model-provider planning request, competition statistic or live baseline measurement was verified during this preparation. Saved credentials were consulted for read-only troubleshooting without being displayed; credential contents are excluded from this package. There are no fabricated gameplay event logs in this evidence directory.
+`local_verification.txt`, `targeted_verification.json`, `cloud_verification.txt`/`.json` and `live_adapter_verification.txt` document offline tests. **Game responses in these tests are synthetic.** Despite its filename, `live_adapter_verification.txt` contains fixture logins, TEST sales and confirmations; it is not a live game run. Real loopback A2A tests local processes only. Historical records have different scopes/counts and must not be added together.
 
-`targeted_verification.json` summarizes the actual later targeted run of 35 passing offline tests recorded in the assistant execution log. It is distinct from the earlier full-suite transcript. The submission report identifies this as a partial academic submission by Fahid Imran (23i-0061) and Abdullah Qadri (23i-0089).
+## Saved run artifacts
 
-After actual runs, `python -m scripts.build_submission --config config.assessed.json` exports the selected run's sanitized JSONL, usage summary and public profile URLs into the ZIP. Verify those against the live public pages and include genuine exchange/mission receipts in the report. Keep practice/test activity clearly separate from assessed evidence.
+`run_events.jsonl`, `connection_check.json`, `connection_error.json`, `usage.json` and `RUN_SUMMARY.md` are exported from the configured run directory when building with `--config config.group.json`. They are separate from test transcripts. `RESULTS_AUDIT.json` identifies the audited event snapshot and the one saved undock receipt. These artifacts were not independently authenticated against current public profiles in this audit.
 
-`cloud_verification.json` and `cloud_verification.txt` record the 2 December follow-up tests for the optional manually started GitHub runner and hard-bounded local connection check. Its 45 passing tests are offline; the hosted workflow and live gameplay still need real execution. No private local credentials were transferred to GitHub during preparation.
+The saved connection checks show 250-credit balances and Nebula status for both pilots. They do not prove registration history, fresh-account eligibility or earned credits. The audited run records one undock for Muna_Fahid and one model usage record, with no mining or sale receipts. Economic counters remain unknown. The budget ledger has an open session; exported elapsed runtime is a snapshot, not final duration or proof of productive activity.
+
+`docs/REPORT.md` states the corrected conclusions. Source logs and SQLite ledgers are preserved. No gameplay or model request was made for this correction. Current public counters, economic receipts and a controlled practice baseline are still required before claiming results.

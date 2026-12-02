@@ -1,0 +1,21 @@
+{
+  "_help": [
+    "LLM providers used by the coordinator/planner, tried TOP TO BOTTOM.",
+    "If one fails (rate limit, quota, model removed, timeout) the next one is used automatically.",
+    "Groq: paste a key into api_key (each entry may use a DIFFERENT Groq account key).",
+    "  An empty api_key falls back to the GROQ_API_KEY env var, then the key saved in Windows Credential Manager.",
+    "  Groq models seen on this account (Dec 2026): openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b.",
+    "Ollama: local models, no key needed. Must be running (ollama serve). Installed here: qwen2.5:7b, qwen2.5:1.5b.",
+    "Set enabled=false to skip an entry. This file is git-ignored and excluded from the submission ZIP: keys never leave this PC.",
+    "All providers share ONE assignment budget: 300 requests, 250,000 tokens, 2 requests per rolling minute."
+  ],
+  "providers": [
+    {"name": "groq-1", "type": "groq", "model": "openai/gpt-oss-120b", "api_key": "", "enabled": true},
+    {"name": "groq-2", "type": "groq", "model": "openai/gpt-oss-20b", "api_key": "", "enabled": true},
+    {"name": "groq-3", "type": "groq", "model": "qwen/qwen3.8-27b", "api_key": "", "enabled": true},
+    {"name": "groq-4", "type": "groq", "model": "openai/gpt-oss-120b", "api_key": "PASTE_ANOTHER_GROQ_KEY_HERE", "enabled": false},
+    {"name": "groq-5", "type": "groq", "model": "openai/gpt-oss-20b", "api_key": "PASTE_ANOTHER_GROQ_KEY_HERE", "enabled": false},
+    {"name": "ollama-qwen7b", "type": "ollama", "model": "qwen2.5:7b", "base_url": "http://127.0.0.1:11434", "enabled": true},
+    {"name": "ollama-qwen1.5b", "type": "ollama", "model": "qwen2.5:1.5b", "base_url": "http://127.0.0.1:11434", "enabled": true}
+  ]
+}

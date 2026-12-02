@@ -15,3 +15,6 @@ config.assessed.json
 config.baseline.json
 config.practice.json
 cloud_output/
+
+# LLM keys live here (local only)
+llm_providers.json
