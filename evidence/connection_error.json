@@ -1,14 +1,10 @@
 {
   "pilot": "MunaGroup_Fahid",
-  "stage": "MCP connection / initialization / discovery",
+  "stage": "pilot login",
   "errors": [
     {
-      "type": "TimeoutError",
-      "message": "Connection/request timed out"
-    },
-    {
-      "type": "CancelledError",
-      "message": "SDK request failed; see the exception type"
+      "type": "Rejected",
+      "message": "SpaceMolt rejected request: mcp_error: Error: auth_failed: Invalid username or password. Passwords are random hex strings."
     }
   ]
 }

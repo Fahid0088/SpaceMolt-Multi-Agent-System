@@ -125,6 +125,22 @@ def port_open(port):
         return connection.connect_ex(('127.0.0.1',port))==0
 
 
+def bounded_check(path):
+    command=[sys.executable,'-B',str(ROOT/'run_assignment.py'),'check','--direct-check','--config',str(Path(path).resolve())]
+    options={'creationflags':subprocess.CREATE_NEW_PROCESS_GROUP} if os.name=='nt' else {'start_new_session':True}
+    process=subprocess.Popen(command,cwd=ROOT,**options)
+    try:
+        code=process.wait(timeout=90)
+    except subprocess.TimeoutExpired:
+        stop_process(process)
+        raise RuntimeError('Read-only connection check stopped after 90 seconds because SDK cleanup stalled. No gameplay was started.') from None
+    except BaseException:
+        stop_process(process)
+        raise
+    if code:
+        raise RuntimeError('Pilot checks did not pass. Read the specific connection/login error above.')
+
+
 def stop_process(process):
     if process.poll() is not None:
         return
@@ -262,7 +278,7 @@ def perform(action,path,cycles):
     elif action=='update-keys':
         setup(path,replace=True)
     elif action=='check':
-        asyncio.run(check_connections(path,repair_passwords=sys.stdin.isatty()))
+        bounded_check(path)
     elif action=='run':
         run_group(path,cycles)
     elif action=='baseline':
@@ -280,10 +296,21 @@ def main():
     parser.add_argument('action',nargs='?',choices=('setup','update-keys','check','run','baseline','package','status','verify'))
     parser.add_argument('--config',type=Path,default=DEFAULT_CONFIG)
     parser.add_argument('--cycles',type=int,default=20)
+    parser.add_argument('--direct-check',action='store_true',help=argparse.SUPPRESS)
     args=parser.parse_args()
     if args.cycles<1:
         parser.error('cycles must be positive')
     os.chdir(ROOT)
+    if args.direct_check:
+        if args.action!='check':
+            parser.error('--direct-check is only for the read-only check')
+        try:
+            asyncio.run(check_connections(args.config,repair_passwords=sys.stdin.isatty()))
+        except Exception as exc:
+            from enterprise.diagnostics import explain_error
+            print('Connection check failed: '+explain_error(exc),flush=True)
+            raise SystemExit(1) from None
+        return
     if args.action:
         perform(args.action,args.config,args.cycles)
         return

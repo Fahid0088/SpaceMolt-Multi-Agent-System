@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--output', default=str(ROOT.parent / 'SpaceMolt_Assignment_Submission.zip'))
     args = parser.parse_args()
     files = []
+    files.extend((ROOT/'.github'/'workflows').glob('*.yml'))
     for directory in ('enterprise', 'scripts', 'examples', 'templates', 'tests', 'evidence'):
         files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and p.suffix in ('.py', '.json', '.md', '.txt', '.mmd'))
     files.extend(ROOT/p for p in ('mas_solution.py', 'baseline.py', 'requirements.txt',

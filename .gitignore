@@ -14,3 +14,4 @@ config.json
 config.assessed.json
 config.baseline.json
 config.practice.json
+cloud_output/

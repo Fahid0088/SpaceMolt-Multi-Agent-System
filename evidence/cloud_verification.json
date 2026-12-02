@@ -1,0 +1,14 @@
+{
+  "date_local": "2026-12-02",
+  "record_source": "Captured actual execution in evidence/cloud_verification.txt",
+  "command": "python -B -m unittest tests.test_cloud_runner tests.test_diagnostics tests.test_enterprise -q",
+  "tests_run": 45,
+  "duration_seconds": 0.903,
+  "exit_code": 0,
+  "result": "OK",
+  "scope": "Offline cloud state preservation, credential isolation, lost-ledger refusal, bounded read-only check, diagnostics, safety, budget and recovery tests",
+  "source_parse_and_starter_self_tests": "Passed after the cloud runner changes; 41 Python files parsed",
+  "github_hosted_execution_verified": false,
+  "authenticated_gameplay_verified": false,
+  "note": "No secrets have been uploaded to GitHub by the assistant, and the manual cloud workflow has not been triggered. The owner must configure repository secrets privately before starting it."
+}

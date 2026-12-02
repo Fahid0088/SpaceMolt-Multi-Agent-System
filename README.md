@@ -6,6 +6,8 @@
 
 **For your configured MunaGroup pilots:** double-click `RUN_ASSIGNMENT.cmd` and follow [QUICK_START.md](QUICK_START.md). One menu handles private setup, connection checks, all four worker processes, the coordinator, baseline and submission ZIP. The detailed commands below remain available.
 
+**2 December 2026 update:** a manual GitHub Actions workflow is also supplied for testing execution from GitHub's Windows network when local TLS/MCP connections fail. Add the three repository secrets described in `QUICK_START.md`, run **check**, then **one-decision** only after check passes. Hosted live gameplay remains unverified until that workflow succeeds. The workflow restores and preserves the group task/budget ledger; it does not automatically run on a push or upload your local credential vault.
+
 Implementation for the five-page FAST-NUCES seven-day assignment. Start here; the instructor's `README_START_HERE.md` remains available for its original setup demonstrations.
 
 The coordinator uses Groq to choose between proposals made by independent resource and trading agents. Four A2A services control two pilots, using authenticated MCP gameplay. SQLite stores observations, tasks, assignments, outcomes, completed mission receipts, a dispatch outbox and shared limits. This folder includes a deterministic baseline, regression tests, architecture, report, demo instructions and a ZIP builder.

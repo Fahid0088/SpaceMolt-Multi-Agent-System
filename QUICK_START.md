@@ -4,6 +4,27 @@ Configured pilots: **MunaGroup_Fahid** and **MunaGroup_Abdullah**.
 
 Group members: **Fahid Imran (23i-0061)** and **Abdullah Qadri (23i-0089)**.
 
+## Optional GitHub execution when this PC cannot reach the game
+
+Prepared on 2 December 2026; hosted live execution is not yet verified. This runs the same four A2A services and MCP coordinator on a GitHub-hosted Windows machine. It requires a manual workflow start and does not run on pushes.
+
+1. In your repository, open **Settings → Secrets and variables → Actions → New repository secret**. Add `SPACEMOLT_PASSWORD_FAHID`, `SPACEMOLT_PASSWORD_ABDULLAH`, and `GROQ_API_KEY`. Values are the two generated pilot passwords and your private Groq key; enter them only in GitHub's secret fields.
+2. Open **Actions → SpaceMolt cloud check and run → Run workflow** on `main`. Leave `action` as **check**. It only tests both pilot logins and uses no LLM request.
+3. If that run passes, start the workflow again with **one-decision**. This is real autonomous execution and can change game state. It chooses one bounded action, subject to the shared runtime, model budget, schema and ship-safety checks.
+4. Download **spacemolt-submission-attempt-N** from the run's artifacts for actual logs/report/source. **spacemolt-state-attempt-N** retains durable task/budget records for the next cloud run. Keep it; a missing or expired ledger blocks subsequent runs rather than resetting your allowance. Reruns create separate artifacts instead of deleting the earlier state.
+
+Use one assessed ledger across local/cloud execution. The initial local runs here never reached assessed gameplay or model planning; if you later run assessed work locally, migrate its actual ledger before resuming in the cloud. Do not run an independent local coordinator alongside the cloud workflow. If a cloud run is interrupted during a mutation, inspect/reconcile its saved state before continuing. Keep artifacts and include any cloud results honestly in the assignment. Do not delete state to evade the group caps.
+
+## Which credentials you need
+
+- **Groq API key:** create it at https://console.groq.com/keys after signing in. The configured model is `openai/gpt-oss-20b`. This supplies LLM planning, not game login.
+- **SpaceMolt registration code:** get it after signing in at https://spacemolt.com/dashboard. It is for creating a new pilot, not for logging an existing pilot in. Do not register these usernames again if they already exist.
+- **Pilot passwords:** use the generated passwords from pilot registration. The account owner can reset/recover access through the SpaceMolt dashboard. Your website account password, registration code and optional game-client API key are not substitutes for the pilot passwords in this implementation.
+
+For local private storage, choose menu **1** or **8**. Do not paste secrets into chat, source files, screenshots or the report.
+
+## Local execution
+
 **Submitting the work completed so far:** use `SpaceMolt_Assignment_Submission.zip` in the parent folder. It is explicitly labeled as a partial submission and includes the report, source, dependency pins, offline evidence and recorded connection failure. No successful live gameplay or measured baseline outcome is claimed. Further setup is needed only if you later continue live execution.
 
 1. Open `SpaceMolt_MAS_Starter` and double-click **RUN_ASSIGNMENT.cmd**. Python 3.11+ must be installed. It prepares the environment and opens one menu.

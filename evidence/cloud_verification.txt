@@ -1,0 +1,45 @@
+OFFLINE TESTS ONLY. No GitHub hosted run or gameplay performed.
+Command: python -B -m unittest tests.test_cloud_runner tests.test_diagnostics tests.test_enterprise -q
+Restored the preceding cloud task and budget ledgers.
+Checking authenticated MCP for PRACTICE-A ...
+SpaceMolt rejected the saved pilot credentials: Rejected: SpaceMolt rejected request: invalid_credentials
+Use the generated password for this game pilot. Recover/reset it in your SpaceMolt dashboard if needed.
+PASS: PRACTICE-A authenticated; empire=nebula
+Checking authenticated MCP for PRACTICE-B ...
+PASS: PRACTICE-B authenticated; empire=nebula
+Both accounts passed. This check did not perform gameplay or call the LLM.
+[EVENT] 2026-12-02T04:12:47.340704+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-12-02T04:12:47.352281+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-12-02T04:12:47.354817+00:00 trading:TEST mcp.confirmed task=sale
+[EVENT] 2026-12-02T04:12:47.361611+00:00 trading:TEST task.completed task=sale
+[EVENT] 2026-12-02T04:12:47.362644+00:00 trading:TEST task.duplicate_recovered task=sale
+[EVENT] 2026-12-02T04:12:47.412555+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-12-02T04:12:47.417090+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-12-02T04:12:47.424067+00:00 trading:TEST task.rejected task=sale
+[EVENT] 2026-12-02T04:12:47.437928+00:00 trading:TEST task.completed task=new-assessment
+[EVENT] 2026-12-02T04:12:47.480891+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-12-02T04:12:47.486826+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-12-02T04:12:47.493729+00:00 trading:TEST mcp.confirmed task=sale
+[EVENT] 2026-12-02T04:12:47.493729+00:00 trading:TEST recovery.after_query_failed task=sale
+[EVENT] 2026-12-02T04:12:47.493729+00:00 trading:TEST task.completed task=sale
+[EVENT] 2026-12-02T04:12:47.500520+00:00 trading:TEST task.duplicate_recovered task=sale
+[EVENT] 2026-12-02T04:12:47.542228+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-12-02T04:12:47.556216+00:00 trading:TEST task.rejected task=sale
+[EVENT] 2026-12-02T04:12:47.604649+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-12-02T04:12:47.612063+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-12-02T04:12:47.613166+00:00 trading:TEST task.uncertain task=sale
+[EVENT] 2026-12-02T04:12:47.613166+00:00 trading:TEST recovery.pilot_blocked task=unsafe-retry
+[EVENT] 2026-12-02T04:12:47.701817+00:00 coordinator recovery.worker_unavailable task=one
+[EVENT] 2026-12-02T04:12:47.701817+00:00 coordinator recovery.worker_unavailable task=one
+[EVENT] 2026-12-02T04:12:47.861546+00:00 coordinator llm.reserved task=None
+[EVENT] 2026-12-02T04:12:47.868623+00:00 coordinator llm.usage task=None
+[EVENT] 2026-12-02T04:12:47.889183+00:00 coordinator llm.reserved task=None
+[EVENT] 2026-12-02T04:12:47.896158+00:00 coordinator llm.usage task=None
+[EVENT] 2026-12-02T04:12:47.916990+00:00 coordinator llm.reserved task=None
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.903s
+
+OK
+
+Exit code: 0

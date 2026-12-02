@@ -11,6 +11,8 @@ Group label: **MunaGroup**. The assigned numeric course group ID and individual 
 
 ## Submission status
 
+**2 December 2026 follow-up:** local connection checks still did not establish a successful live login. An optional manually started GitHub Windows workflow was added as a separate execution route. It restores prior cloud task/budget state, refuses to reset missing ledgers, uses repository secrets through the runner's OS vault, and produces downloadable state and submission artifacts. The owner must configure those secrets privately. Hosted live gameplay remains unverified. A later targeted offline run passed 45 tests; see `evidence/cloud_verification.json` and its captured transcript. Local read-only checks now also have a hard process-level timeout to stop SDK shutdown stalls.
+
 This is a partial submission of the implemented system, runnable source, Windows launcher, pinned dependencies, architecture, deterministic baseline implementation and offline verification. Successful authenticated live gameplay, economic results and a measured baseline comparison have **not** been verified. Missing measurements are reported as unknown, not as observed zero values.
 
 The configured public profiles are [MunaGroup_Fahid](https://spacemolt.com/player/MunaGroup_Fahid) and [MunaGroup_Abdullah](https://spacemolt.com/player/MunaGroup_Abdullah). These names were supplied by the group and differ from the PDF's AI26-Gxx-A/B naming convention. Instructor acceptance and fresh Nebula account eligibility have not been independently verified. The configuration's freshness confirmation is a user declaration, not proof from the game.
