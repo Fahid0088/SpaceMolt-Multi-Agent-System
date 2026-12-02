@@ -186,6 +186,34 @@ class GatewayTests(unittest.IsolatedAsyncioTestCase):
 
 
 class PlannerTests(unittest.TestCase):
+    def test_four_live_roles_fit_provider_prompt_budget(self):
+        from enterprise.coordinator import pick
+        from enterprise.memory import canonical
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as directory:
+            cfg=config(directory)
+            cfg['objective']='Coordinate local mining and genuine exchange sales.'
+            client=Mock()
+            client.chat.completions.create.return_value=SimpleNamespace(
+                usage=SimpleNamespace(prompt_tokens=100,completion_tokens=20),
+                choices=[SimpleNamespace(message=SimpleNamespace(content='{"candidate_id":0,"rationale":"Acquire resources"}'))])
+            assessments=[]
+            for pilot in ('Muna_Fahid','Muna_Abdullah'):
+                for role in ('mining','trading'):
+                    assessments.append({'task_id':pilot+role,'pilot':pilot,'role':role,'status':'assessed',
+                        'facts':{},'observed_at':time.time(),
+                        'observation':{'view':{'hull':95,'max_hull':95},
+                            'get_missions':'board '*10000,'market':{'iron_ore_bid':12},
+                            'get_system':{'rendered_text':'nearby '*10000,'pois':[{'id':'commerce_fields'}]}},
+                        'proposals':[{'tool':'spacemolt','action':'undock','arguments':{},'reason':'Acquire resources','priority':1},
+                                     {'tool':'spacemolt','action':'get_status','arguments':{},'reason':'Observe','priority':-10}]})
+            pick(cfg,assessments,Memory(directory),Limits(directory),client)
+            messages=client.chat.completions.create.call_args.kwargs['messages']
+            self.assertLessEqual(len(canonical(messages).encode('utf-8')),7000)
+            self.assertIn('Muna_Fahid',messages[1]['content'])
+            self.assertIn('Muna_Abdullah',messages[1]['content'])
+            self.assertIn('iron_ore_bid',messages[1]['content'])
+
     def test_large_status_cannot_hide_market_from_planner(self):
         from enterprise.coordinator import pick
         from unittest.mock import Mock

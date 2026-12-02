@@ -51,6 +51,9 @@ def main():
             generated['evidence/baseline_events.jsonl']='\n'.join(json.dumps(x) for x in base_events)+ ('\n' if base_events else '')
             generated['evidence/baseline_usage.json']=json.dumps(base_usage,indent=2)
         generated['evidence/RUN_SUMMARY.md']=overview(config,events,usage,baseline)
+        check=Path(config['data_dir'])/'connection_check.json'
+        if check.exists():
+            generated['evidence/connection_check.json']=json.dumps(scrub(json.loads(check.read_text(encoding='utf-8'))),indent=2)
         failure=Path(config['data_dir'])/'connection_error.json'
         if failure.exists():
             generated['evidence/connection_error.json']=json.dumps(scrub(json.loads(failure.read_text(encoding='utf-8'))),indent=2)

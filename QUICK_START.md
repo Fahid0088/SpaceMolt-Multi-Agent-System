@@ -2,6 +2,8 @@
 
 Configured pilots: **Muna_Fahid** and **Muna_Abdullah**.
 
+**Local update, 2 December 2026:** both pilots were successfully registered and both authenticated MCP connection checks passed. Their generated passwords are already in Windows Credential Manager. Do not register these names again or replace the saved passwords with the website registration code. The application now recognizes the live MCP text status headers.
+
 The group requested these exact pilot names on 2 December 2026. To create them, run the two commands below **only if you do not already own these pilots**. Each command prompts privately for your dashboard registration code and saves the generated password in the Windows credential vault. After both succeed, menu **1** can confirm that these newly registered accounts are Nebula pilots. If registration times out or reports an existing username, check the dashboard before retrying. These names remain a disclosed deviation from the PDF naming format.
 
 ```powershell

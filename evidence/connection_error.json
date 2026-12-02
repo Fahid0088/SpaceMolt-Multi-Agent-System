@@ -1,10 +1,10 @@
 {
-  "pilot": "MunaGroup_Fahid",
-  "stage": "pilot login",
+  "pilot": "Muna_Fahid",
+  "stage": "MCP connection / initialization / discovery",
   "errors": [
     {
-      "type": "Rejected",
-      "message": "SpaceMolt rejected request: mcp_error: Error: auth_failed: Invalid username or password. Passwords are random hex strings."
+      "type": "ConnectError",
+      "message": "[Errno 11001] getaddrinfo failed"
     }
   ]
 }

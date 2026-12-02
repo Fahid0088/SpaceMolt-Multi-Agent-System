@@ -90,7 +90,8 @@ async def check_connections(path, *, repair_passwords=False):
                         await game.login()
                         stage='authenticated status query'
                         status=await game.call('spacemolt','get_status')
-                        player=field(status,'player') or {}
+                        from enterprise.text_state import status_identity
+                        player=status_identity(status)
                         if player.get('username') != username:
                             raise ValueError('Live pilot identity did not match '+username)
                         if config['mode']=='assessed' and player.get('empire') != 'nebula':

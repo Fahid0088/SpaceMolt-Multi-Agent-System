@@ -1,7 +1,7 @@
 {
   "mode": "assessed",
   "data_dir": "runs/muna_group",
-  "fresh_nebula_pilots_confirmed": false,
+  "fresh_nebula_pilots_confirmed": true,
   "assignment_naming_note": "User-supplied names differ from PDF AI26-Gxx-A/B format. Instructor acceptance is not verified.",
   "model": "openai/gpt-oss-20b",
   "objective": "Coordinate Muna_Fahid and Muna_Abdullah. Both pilots should contribute to legitimate local mining mission revenue and genuine exchange sales of surplus ore. Prefer available supply missions, avoid depleted deposits, reserve mission cargo, and minimize spending and travel.",

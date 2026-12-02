@@ -31,12 +31,12 @@ An acknowledgement is not automatically a filled sale or an earned statistic. Co
 
 ```json
 {
-  "requests": 0,
-  "charged_tokens": 0,
+  "requests": 1,
+  "charged_tokens": 46205,
   "known_input_tokens": 0,
   "known_output_tokens": 0,
-  "calls_with_unknown_usage": 0,
-  "runtime_seconds": 0
+  "calls_with_unknown_usage": 1,
+  "runtime_seconds": 191.90391755104065
 }
 ```
 

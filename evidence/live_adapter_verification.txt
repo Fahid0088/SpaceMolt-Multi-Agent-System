@@ -1,0 +1,49 @@
+[EVENT] 2026-12-02T09:52:51.754998+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-12-02T09:52:51.761704+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-12-02T09:52:51.765493+00:00 trading:TEST mcp.confirmed task=sale
+[EVENT] 2026-12-02T09:52:51.769550+00:00 trading:TEST task.completed task=sale
+[EVENT] 2026-12-02T09:52:51.772566+00:00 trading:TEST task.duplicate_recovered task=sale
+[EVENT] 2026-12-02T09:52:51.800647+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-12-02T09:52:51.804507+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-12-02T09:52:51.807505+00:00 trading:TEST task.rejected task=sale
+[EVENT] 2026-12-02T09:52:51.818521+00:00 trading:TEST task.completed task=new-assessment
+[EVENT] 2026-12-02T09:52:51.843157+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-12-02T09:52:51.844931+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-12-02T09:52:51.844931+00:00 trading:TEST mcp.confirmed task=sale
+[EVENT] 2026-12-02T09:52:51.844931+00:00 trading:TEST recovery.after_query_failed task=sale
+[EVENT] 2026-12-02T09:52:51.851894+00:00 trading:TEST task.completed task=sale
+[EVENT] 2026-12-02T09:52:51.851894+00:00 trading:TEST task.duplicate_recovered task=sale
+[EVENT] 2026-12-02T09:52:51.879790+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-12-02T09:52:51.886606+00:00 trading:TEST task.rejected task=sale
+[EVENT] 2026-12-02T09:52:51.907411+00:00 trading:TEST task.completed task=assessment
+[EVENT] 2026-12-02T09:52:51.914562+00:00 trading:TEST decision.execute task=sale
+[EVENT] 2026-12-02T09:52:51.918108+00:00 trading:TEST task.uncertain task=sale
+[EVENT] 2026-12-02T09:52:51.918108+00:00 trading:TEST recovery.pilot_blocked task=unsafe-retry
+[EVENT] 2026-12-02T09:52:51.990927+00:00 coordinator recovery.worker_unavailable task=one
+[EVENT] 2026-12-02T09:52:51.990927+00:00 coordinator recovery.worker_unavailable task=one
+[EVENT] 2026-12-02T09:52:52.143677+00:00 coordinator llm.reserved task=None
+[EVENT] 2026-12-02T09:52:52.143677+00:00 coordinator llm.usage task=None
+[EVENT] 2026-12-02T09:52:52.164725+00:00 coordinator llm.reserved task=None
+[EVENT] 2026-12-02T09:52:52.164725+00:00 coordinator llm.usage task=None
+[EVENT] 2026-12-02T09:52:52.185727+00:00 coordinator llm.reserved task=None
+[EVENT] 2026-12-02T09:52:52.185727+00:00 coordinator llm.usage task=None
+[EVENT] 2026-12-02T09:52:52.206371+00:00 coordinator llm.reserved task=None
+Checking authenticated MCP for PRACTICE-A ...
+SpaceMolt rejected the saved pilot credentials: Rejected: SpaceMolt rejected request: invalid_credentials
+Use the generated password for this game pilot. Recover/reset it in your SpaceMolt dashboard if needed.
+PASS: PRACTICE-A authenticated; empire=nebula
+Checking authenticated MCP for PRACTICE-B ...
+.\.venv\Scripts\python.exe : .......................................................
+At line:2 char:1
++ .\.venv\Scripts\python.exe -B -m unittest tests.test_enterprise tests ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.................................:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 55 tests in 0.621s
+
+OK
+PASS: PRACTICE-B authenticated; empire=nebula
+Both accounts passed. This check did not perform gameplay or call the LLM.
+Restored the preceding cloud task and budget ledgers.

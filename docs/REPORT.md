@@ -42,9 +42,11 @@ Recorded verification artifacts are under `evidence/`. The older complete-suite 
 
 ## Live connection limitation and observed outcomes
 
-Live checks encountered intermittent HTTPS/TLS timeouts while connecting to the official MCP endpoint. Some public health/TLS probes succeeded, while subsequent MCP attempts timed out. A user-run attempt also reported a generic MCP login rejection; error parsing was improved to retain the server's sanitized reason. A successful login for both pilots and a productive assessed operation were not confirmed.
+Earlier live checks encountered intermittent HTTPS/TLS timeouts and login rejections. On 2 December 2026 the group successfully registered Muna_Fahid and Muna_Abdullah, and authenticated MCP checks passed for both with Nebula empire, 250 starting credits each, and intact Prospect ships. The previous MunaGroup_* identities were replaced with these actual pilots. Passwords remain in the OS credential vault.
 
-The ZIP includes the latest saved sanitized connection failure as `evidence/connection_error.json` and the generated observation/usage overview as `evidence/RUN_SUMMARY.md`. A failure in this environment does not establish that the service is universally unavailable.
+The live MCP server returned rendered text for status/ship and JSON for inspect. A strict adapter now recognizes the observed status headers and numerical ship fields while retaining original text. Unknown fields still block applicable actions. Live discovery lists actions in descriptions rather than action enums; capability checks support both contracts. All four independent A2A role assessments succeeded. The first Groq request exceeded its observed 8000-token/minute allowance; planning context is now explicitly bounded to 7000 UTF-8 bytes plus output/framing allowance. A productive assessed operation is not claimed without a saved server receipt.
+
+The ZIP includes successful read-only checks as `evidence/connection_check.json`, historical sanitized failure diagnostics as `evidence/connection_error.json`, actual role/run events, and `evidence/RUN_SUMMARY.md`. A subsequent one-decision retry again stopped on an MCP ConnectTimeout during assessment, before any mutation. Successful registration/login does not prove reliable continuous connectivity. No gameplay receipt or successful live planning response is claimed. Assessed session time and the rejected provider request remain in the shared ledger; do not reset it.
 
 | Required live evidence | Status at submission |
 |---|---|

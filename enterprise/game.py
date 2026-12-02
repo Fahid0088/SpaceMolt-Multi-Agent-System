@@ -331,7 +331,12 @@ class Game:
         if tool not in self.schemas:
             return False
         rule = self.schema(tool).get('properties', {}).get('action', {})
-        return action in rule.get('enum', [])
+        if 'enum' in rule:
+            return action in rule['enum']
+        # Current v2 discovery uses a string action and lists supported commands
+        # at the start of description lines instead of an enum.
+        return bool(re.search(r'^\s{2}'+re.escape(action)+r'(?:\(|\s)',
+                              self.schemas[tool].description or '',re.M))
 
     async def call(self, tool, action, arguments=None):
         schema = self.schema(tool)
@@ -342,6 +347,8 @@ class Game:
             self.event('mcp.call', tool=tool, action=action, arguments=arguments or {})
             try:
                 body = unpack(await self.session.call_tool(tool, args))
+                from enterprise.text_state import normalize
+                body = normalize(action,body)
                 self.event('mcp.response', tool=tool, action=action, response=scrub(body))
                 return body
             except Rejected as exc:
@@ -372,6 +379,10 @@ class Game:
                 result[action] = await self.call('spacemolt', action)
             except Rejected as exc:
                 result[action] = {'unavailable': exc.code}
+        # The text status names the docked base, while get_poi supplies the POI ID.
+        poi=result.get('get_poi')
+        if isinstance(poi,dict) and isinstance(poi.get('id'),str):
+            result['view']['poi_id']=poi['id']
         if role == 'trading' and result['view']['docked'] is True:
             if self.supports('spacemolt_market', 'view_market'):
                 result['market'] = await self.call('spacemolt_market', 'view_market')
@@ -397,5 +408,17 @@ class Game:
             if not numeric(efficiency):
                 raise ValueError('Unknown module fuel efficiency')
             penalty += max(0, -efficiency)
-        system = await self.call('spacemolt', 'get_system')
-        return local_travel_bound(ship, system, view['poi_id'], destination, penalty)
+        origin=view['poi_id']
+        if not origin:
+            current=await self.call('spacemolt','get_poi')
+            origin=current.get('id') if isinstance(current,dict) else None
+        if not isinstance(origin,str):
+            raise ValueError('Cannot confirm current POI for local fuel check')
+        pois=[]
+        for ident in (origin,destination):
+            inspected=await self.call('spacemolt','inspect',{'id':ident})
+            summary=field(inspected,'summary')
+            if not isinstance(summary,dict) or summary.get('id')!=ident:
+                raise ValueError('Live POI coordinates unavailable for fuel check')
+            pois.append(summary)
+        return local_travel_bound(ship, {'pois':pois}, origin, destination, penalty)

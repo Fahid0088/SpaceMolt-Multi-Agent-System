@@ -37,6 +37,9 @@ def assess(role, observation, game, limits):
     pois = entries(observation.get('get_system', {}), 'pois', 'points_of_interest')
     at = observation.get('get_poi', {})
     active = entries(observation.get('get_active_missions', {}), 'missions', 'active_missions')
+    active_response=observation.get('get_active_missions')
+    missions_known=isinstance(active_response,(dict,list)) and not (
+        isinstance(active_response,dict) and 'unavailable' in active_response)
     used, capacity = view['cargo_used'], view['cargo_capacity']
     full = numeric(used) and numeric(capacity) and used >= capacity * 0.8
     ore = sum(q for ident, q in view['cargo'].items() if 'ore' in ident)
@@ -68,7 +71,7 @@ def assess(role, observation, game, limits):
             for ident, quantity in view['cargo'].items():
                 # Reserve held ore while a mission is active. This conservative
                 # rule does not depend on the model following a reservation hint.
-                if quantity >= 1 and 'ore' in ident and not active:
+                if quantity >= 1 and 'ore' in ident and not active and missions_known:
                     add('sell', {'id': ident, 'quantity': min(int(quantity), limits['max_sale_quantity']), 'auto_list': False},
                         'Sell mined surplus into current bids; preserve quantities required by active missions', 10)
             facts['market_available'] = bool(market)

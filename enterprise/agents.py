@@ -98,7 +98,7 @@ class Engine:
                     if action == 'sell' and game.supports('spacemolt','get_active_missions'):
                         from enterprise.policy import entries
                         missions=await game.call('spacemolt','get_active_missions')
-                        if entries(missions,'missions','active_missions'):
+                        if not isinstance(missions,(dict,list)) or entries(missions,'missions','active_missions'):
                             raise ValueError('Ore is reserved while missions are active; complete mission first')
                     self.limits.check_runtime(self.config['mode'] == 'assessed')
                     self.event('decision.execute', tid, proposal=proposal, rationale=job.get('rationale'))
@@ -129,7 +129,8 @@ class Engine:
             # Explicit game rejection proves no action was accepted. A network
             # timeout after a mutation was sent leaves the pilot locked.
             uncertain = attempted and not isinstance(exc, Rejected)
-            reason = str(scrub(str(exc))) if isinstance(exc, (ValueError, Rejected, RuntimeError)) else type(exc).__name__
+            from enterprise.diagnostics import explain_error
+            reason=explain_error(exc)
             self.memory.fail(tid, uncertain, reason)
             self.event('task.uncertain' if uncertain else 'task.rejected', tid, error=reason)
             if not isinstance(exc, Exception):

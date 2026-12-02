@@ -2,16 +2,32 @@
   "group_label": "MunaGroup",
   "assigned_course_group_number": null,
   "students": [
-    {"name": "Fahid Imran", "student_id": "23i-0061"},
-    {"name": "Abdullah Qadri", "student_id": "23i-0089"}
+    {
+      "name": "Fahid Imran",
+      "student_id": "23i-0061"
+    },
+    {
+      "name": "Abdullah Qadri",
+      "student_id": "23i-0089"
+    }
   ],
   "pilots": [
-    {"username": "Muna_Fahid", "public_url": "https://spacemolt.com/player/Muna_Fahid", "starting_empire_verified": null},
-    {"username": "Muna_Abdullah", "public_url": "https://spacemolt.com/player/Muna_Abdullah", "starting_empire_verified": null}
+    {
+      "username": "Muna_Fahid",
+      "public_url": "https://spacemolt.com/player/Muna_Fahid",
+      "starting_empire_verified": true,
+      "empire_verification": "Authenticated MCP get_status, 2026-12-02: nebula; registrations reported successful by group"
+    },
+    {
+      "username": "Muna_Abdullah",
+      "public_url": "https://spacemolt.com/player/Muna_Abdullah",
+      "starting_empire_verified": true,
+      "empire_verification": "Authenticated MCP get_status, 2026-12-02: nebula; registrations reported successful by group"
+    }
   ],
   "assignment_naming_matches_pdf": false,
   "instructor_acceptance_of_different_names": "Not verified",
   "exchange_sale_evidence": [],
   "submission_scope": "Partial submission of completed implementation and offline verification. Live gameplay and measured baseline results are not verified.",
-  "note": "Student names, IDs and pilot usernames supplied by the group. Assigned course group number and individual contribution split were not supplied. Starting empire/account eligibility and genuine sale evidence remain unverified."
+  "note": "Student names, IDs and exact pilot usernames supplied by the group. Both new registrations succeeded and both authenticated MCP checks verified Nebula on 2026-12-02. Assigned course group number, contribution split and genuine sale evidence remain unverified."
 }
